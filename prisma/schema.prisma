@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model secretario {
+  id_secretaria   Int       @id @map("id_secretaria")
+  nome            String?   @db.VarChar(250)
+  rg              Int?
+  cpf             Int?
+  nacionalidade   String?   @db.VarChar(25)
+  naturalidade    String?   @db.VarChar(50)
+  data_nascimento DateTime? @map("data_nascimento") @db.Date
+  foto            Bytes?    @db.Blob
+
+  @@map("secretario")
+}
+
+model anexos {
+  idAnexos           Int     @id
+  descricaoDocumento String? @db.VarChar(45)
+  Arquivo            String? @db.VarChar(100)
+  nrDenuncia         Int?
+}
+
+model atendimento {
+  idAtendimento       Int       @id
+  Data                DateTime? @db.Date
+  Hora                DateTime? @db.Time(0)
+  Relato              String?   @db.VarChar(500)
+  idDiretoViolado     Int?
+  Violador_idViolador Int?
+}
+
+model conselheiro {
+  idConselheiro      Int       @id
+  nomeConselheiro    String?   @db.VarChar(50)
+  contatoConselheiro String?   @db.VarChar(25)
+  rg                 Int?
+  cpf                Int?
+  nacionalidade      String?   @db.VarChar(25)
+  endereco           String?   @db.VarChar(150)
+  data_nascimento    DateTime? @db.Date
+  foto               Bytes?    @db.Blob
+  InicioMandato      DateTime? @db.Date
+  fimMandato         DateTime? @db.Date
+}
+
+model denuncia {
+  nrDenuncia              Int       @id
+  DescricaoFato           String?   @db.VarChar(200)
+  Data                    DateTime? @db.Date
+  Pessoal_dentificada     Int?
+  idConselheiro           Int?
+  TipoDenuncia            String?   @db.VarChar(45)
+  IdDireitoViolado        Int?
+  Data_averigua__o        DateTime? @map("Data_averiguação") @db.Date
+  Observacao              String?   @db.VarChar(500)
+  Conselheiro_Averiguacao Int?
+}
+
+model denunciamenor {
+  nrDenuncia Int
+  idMenor    Int
+
+  @@id([nrDenuncia, idMenor])
+}
+
+model denunciaviolador {
+  nrDenuncia Int
+  idViolador Int
+
+  @@id([nrDenuncia, idViolador])
+}
+
+model direitoviolado {
+  idDiretoViolado Int     @id
+  Descricao       String? @db.VarChar(45)
+}
+
+model maioridade {
+  idMaior         Int       @id
+  nome            String?   @db.VarChar(250)
+  rg              Int?
+  cpf             Int?
+  nacionalidade   String?   @db.VarChar(250)
+  naturalidade    String?   @db.VarChar(250)
+  data_nascimento DateTime? @db.Date
+  raca            String?   @db.VarChar(50)
+  sexo            String?   @db.VarChar(50)
+}
+
+model medida_aplicacao_menor {
+  idmedida_aplicacda Int       @id
+  data               DateTime? @db.Date
+  descricao          String?   @db.VarChar(900)
+  inciso             Int?
+  nrDenuncia         Int?
+  idMenor            Int?
+}
+
+model medida_aplicacao_res {
+  idmedida_aplicacda Int       @id
+  data               DateTime? @db.Date
+  descricao          String?   @db.VarChar(900)
+  Inciso             Int?
+  nrDenuncia         Int?
+  Encaminhamento     String?   @db.VarChar(45)
+  idMaior            Int?
+}
+
+model menor {
+  idMenor   Int       @id
+  nomeMenor String?   @db.VarChar(45)
+  dataNasc  DateTime? @db.Date
+  Rua       String?   @db.VarChar(45)
+  Numero    String?   @db.VarChar(10)
+  Bairro    String?   @db.VarChar(45)
+  situacao  String?   @db.VarChar(45)
+}
+
+model notificacao {
+  id                 Int     @id
+  idConselheiro      Int?
+  recebedor          String? @db.VarChar(90)
+  assinatura         String? @db.VarChar(45)
+  maiorIdade_idMaior Int?
+}
+
+model tutela {
+  idMenor    Int
+  idMaior    Int
+  Parentesco String? @db.VarChar(45)
+
+  @@id([idMenor, idMaior])
+}
